@@ -1,7 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     rust-overlay.url = "github:oxalica/rust-overlay";
     rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
@@ -11,7 +10,6 @@
 
   outputs = {
     nixpkgs,
-    nixpkgs-unstable,
     flake-utils,
     rust-overlay,
     ...
@@ -22,7 +20,6 @@
           inherit system;
           overlays = [rust-overlay.overlays.default];
         };
-        librepcb = nixpkgs-unstable.legacyPackages.${system}.librepcb;
       in {
         devShell = pkgs.mkShell {
           SSID = "ssid";
